@@ -6,6 +6,7 @@ The pilot is being built from `docs/PLAN.md`. Done so far:
 - **Phase 2, decisions, payments and sign-off:** a claim moves from the queue to a decision and a payment, and a payout over $1,000 is paid only by a handler's sign-off
 - **Phase 3, the agent:** it reads a claim, decides it, pays it when it's allowed to, and records each step. An unfinished claim goes back to the queue
 - **Phase 4, the dashboard:** the queue with where each claim stands, and a page for each claim, in light and dark
+- **Phase 5, steps, sign-off and instructions:** the claim page shows the agent's steps as they happen and lets a handler sign off a large payout, and the Instructions page shows what the agent is given
 
 ## Running it
 

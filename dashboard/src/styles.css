@@ -48,6 +48,7 @@ h2,
 h3,
 p,
 ul,
+ol,
 dl,
 dd,
 blockquote {
@@ -122,6 +123,7 @@ main {
 
 main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   padding-block: 1rem 4rem;
 }
@@ -135,6 +137,23 @@ main {
   font-weight: 700;
   letter-spacing: -0.03em;
   text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+nav a {
+  padding: 0.375rem 0.875rem;
+  border-radius: 1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+  background: var(--panel);
 }
 
 .panel {
@@ -379,6 +398,141 @@ blockquote {
   font-size: 0.9375rem;
 }
 
+/* Steps */
+
+.steps ol {
+  display: grid;
+  gap: 0.875rem;
+  list-style: none;
+}
+
+.steps ol:empty {
+  display: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  animation: arrive 0.4s ease-out;
+}
+
+.steps li p {
+  font-size: 0.9375rem;
+}
+
+.steps time {
+  font-size: 0.8125rem;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* Sign-off */
+
+.sign-off {
+  display: grid;
+  gap: 0.625rem;
+  padding: 1.125rem;
+  border-radius: 0.75rem;
+  background: var(--tint);
+}
+
+.sign-off label {
+  font-weight: 600;
+}
+
+.sign-off div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sign-off p {
+  font-size: 0.9375rem;
+}
+
+select,
+button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 0.625rem;
+  font: inherit;
+}
+
+select {
+  border: 1px solid var(--muted);
+  color: var(--ink);
+  background: var(--panel);
+}
+
+button {
+  border: 0;
+  color: var(--midnight);
+  background: var(--sea-green);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.94);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Instructions */
+
+.prose {
+  padding: 2.5rem;
+}
+
+.prose > * {
+  max-width: 46rem;
+}
+
+.prose > * + * {
+  margin-top: 0.875rem;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.prose h3 {
+  margin-top: 2rem;
+  font-size: 1.125rem;
+}
+
+.prose * + h2 {
+  margin-top: 4rem;
+}
+
+.prose ul,
+.prose ol {
+  display: grid;
+  gap: 0.375rem;
+  padding-left: 1.5rem;
+}
+
+.prose table {
+  display: block;
+  margin-inline: -0.75rem;
+  overflow-x: auto;
+}
+
+.prose tbody tr:nth-child(odd) {
+  background: var(--tint);
+}
+
 dl {
   display: grid;
   gap: 0.5rem;
@@ -406,6 +560,23 @@ dd {
 @media (max-width: 60rem) {
   .columns {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The decision and the steps come before the details. */
+  .columns > div {
+    display: contents;
+  }
+
+  .columns .panel {
+    order: 2;
+  }
+
+  .columns .verdict {
+    order: 0;
+  }
+
+  .columns .steps {
+    order: 1;
   }
 
   /* Each row of the queue becomes a card. */
@@ -487,6 +658,24 @@ dd {
 
   .queue {
     padding: 0.5rem;
+  }
+
+  .masthead {
+    gap: 0.75rem;
+    justify-content: space-between;
+  }
+
+  nav a {
+    padding-inline: 0.625rem;
+  }
+
+  .prose {
+    padding: 1.25rem;
+  }
+
+  .sign-off select,
+  .sign-off button {
+    width: 100%;
   }
 
   .counts {

@@ -1,5 +1,6 @@
 import { OutcomeBadge } from "./Badges";
 import { moment, money } from "./format";
+import { SignOff } from "./SignOff";
 import type { Claim } from "./types";
 
 function PaymentLine({ claim }: Readonly<{ claim: Claim }>) {
@@ -18,7 +19,10 @@ function PaymentLine({ claim }: Readonly<{ claim: Claim }>) {
   return <p>Not paid yet</p>;
 }
 
-export function DecisionPanel({ claim }: Readonly<{ claim: Claim }>) {
+export function DecisionPanel({
+  claim,
+  onSignOff,
+}: Readonly<{ claim: Claim; onSignOff: () => Promise<void> }>) {
   const { decision } = claim;
   if (!decision) {
     return (
@@ -47,6 +51,13 @@ export function DecisionPanel({ claim }: Readonly<{ claim: Claim }>) {
         <span className="muted">Policy section</span> {decision.section}
       </p>
       {approved && <PaymentLine claim={claim} />}
+      {claim.status === "awaiting_sign_off" && (
+        <SignOff
+          claimId={claim.claim_id}
+          payout={decision.payout}
+          onSignOff={onSignOff}
+        />
+      )}
     </section>
   );
 }

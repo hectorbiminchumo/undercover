@@ -5,11 +5,13 @@ import { ClaimDetails } from "./ClaimDetails";
 import { DecisionPanel } from "./DecisionPanel";
 import { day, label } from "./format";
 import { HistoryPanel, PolicyPanel } from "./PolicyPanel";
-import type { Claim, ClaimHistory, Policy } from "./types";
+import { Steps } from "./Steps";
+import type { Claim, ClaimHistory, Policy, Step } from "./types";
 
 export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
   const path = `/claims/${claimId}`;
-  const { data: claim, error } = useApi<Claim>(path);
+  const { data: claim, error, load } = useApi<Claim>(path);
+  const { data: steps } = useApi<Step[]>(`${path}/steps`);
   const { data: policy } = useApi<Policy>(`${path}/policy`);
   const { data: history } = useApi<ClaimHistory>(`${path}/history`);
   return (
@@ -34,10 +36,14 @@ export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
           </div>
           <div className="columns">
             <div>
-              <DecisionPanel claim={claim} />
+              <DecisionPanel claim={claim} onSignOff={load} />
               <ClaimDetails claim={claim} />
             </div>
             <div>
+              <Steps
+                steps={steps ?? []}
+                working={claim.status === "in_progress"}
+              />
               {policy && <PolicyPanel policy={policy} />}
               {history && <HistoryPanel history={history} />}
             </div>

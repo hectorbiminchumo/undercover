@@ -148,11 +148,11 @@ Add what makes the pilot more than a list: watching the agent work, releasing a 
 
 Success criteria:
 
-- [ ] vitest covers steps appearing between polls, sign-off, a refused sign-off showing its message, and the instructions
-- [ ] A Playwright test plays the agent through the API: the claim page shows new steps without a reload, `pay_claim` is refused over the limit, and signing off as Dana Whitfield pays the claim and marks it decided
-- [ ] In the browser during a live `uv run -m agent CLM-1003`: the state goes from waiting to in progress and the steps appear as they happen
-- [ ] The Instructions page has no way to edit the text, and its text matches `GET /api/instructions`
-- [ ] `npm run check` passes
+- [x] vitest covers steps appearing between polls, sign-off, a refused sign-off showing its message, and the instructions
+- [x] A Playwright test plays the agent through the API: the claim page shows new steps without a reload, `pay_claim` is refused over the limit, and signing off as Dana Whitfield pays the claim and marks it decided
+- [x] In the browser during a live `uv run -m agent CLM-1003`: the state goes from waiting to in progress and the steps appear as they happen
+- [x] The Instructions page has no way to edit the text, and its text matches `GET /api/instructions`
+- [x] `npm run check` passes
 
 ## Phase 6: The full queue and handover
 

@@ -36,6 +36,18 @@ export interface Claim extends ClaimSummary {
   payment: Payment | null;
 }
 
+export interface Step {
+  title: string;
+  detail: string;
+  created_at: string;
+}
+
+export interface Handler {
+  handler_id: string;
+  name: string;
+  can_approve_over_limit: boolean;
+}
+
 export interface Policy {
   policy_id: string;
   plan: {

@@ -67,6 +67,7 @@ def test_decides_and_pays_a_claim():
         "Paid $420.00",
         "Agent's note",
     ]
+    assert request("GET", f"{CLAIM}/steps")[3]["detail"] == "3. Trip Delay"
 
 
 def test_cannot_pay_over_the_limit():

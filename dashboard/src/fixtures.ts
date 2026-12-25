@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import type { Claim, ClaimHistory, Policy } from "./types";
+import type { Claim, ClaimHistory, Handler, Policy } from "./types";
 
 export const claim: Claim = {
   claim_id: "CLM-1001",
@@ -75,18 +75,37 @@ export const history: ClaimHistory = {
   ],
 };
 
-/** Answer each path with JSON, and any other path with a 404. */
+export const handlers: Handler[] = [
+  {
+    handler_id: "HND-01",
+    name: "Dana Whitfield",
+    can_approve_over_limit: true,
+  },
+  { handler_id: "HND-02", name: "New Starter", can_approve_over_limit: false },
+];
+
+const refuse = (detail: string, status: number) =>
+  Response.json({ detail }, { status });
+
+export const conflict = (detail: string) => () => refuse(detail, 409);
+
+/**
+ * Answer each path with JSON, or with what a function returns. Any other path
+ * is a 404. Change `replies` to change what the next request gets.
+ */
 export function stubBackend(replies: Record<string, unknown>) {
-  const backend = vi.fn((url: string) =>
-    Promise.resolve(
-      url in replies
-        ? Response.json(replies[url])
-        : Response.json(
-            { detail: "There is no claim CLM-9999." },
-            { status: 404 },
-          ),
-    ),
-  );
+  const backend = vi.fn((url: string, options?: RequestInit) => {
+    const reply = replies[url];
+    if (typeof reply === "function") {
+      return Promise.resolve(
+        (reply as (body: unknown) => Response)(options?.body),
+      );
+    }
+    return Promise.resolve(
+      reply === undefined
+        ? refuse("There is no claim CLM-9999.", 404)
+        : Response.json(reply),
+    );
+  });
   vi.stubGlobal("fetch", backend);
-  return backend;
 }

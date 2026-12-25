@@ -26,9 +26,13 @@ const moments = new Intl.DateTimeFormat("en-US", {
   timeStyle: "short",
 });
 
+const times = new Intl.DateTimeFormat("en-US", { timeStyle: "medium" });
+
 export const money = (amount: number) => dollars.format(amount);
 export const day = (date: string) => days.format(new Date(date));
-export const moment = (time: string) => moments.format(new Date(time));
+export const moment = (at: string) => moments.format(new Date(at));
+
+export const time = (at: string) => times.format(new Date(at));
 
 /** Turn a code such as trip_delay into a label such as Trip delay. */
 export function label(code: string) {

@@ -41,4 +41,4 @@ def describe_tool(name: str, message: ToolMessage) -> dict[str, str]:
     title = DECIDED[decision["decision"]]
     if decision["payout"]:
         title += f" with a payout of {payout}"
-    return {"title": title, "detail": decision["reason"]}
+    return {"title": title, "detail": decision["section"]}
