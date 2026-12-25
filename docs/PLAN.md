@@ -172,15 +172,17 @@ Run the pilot the way the claims team will, then hand it over.
 
 If one comes out wrong, I may make the general instructions clearer, but I won't write a hint for a particular claim. I'll report any that are still wrong.
 
+**Result:** five of the six match, in the full run and in four repeats. CLM-1004 pays $74.00 every time, not $186.00. The agent pays for the underwear and toiletries but doesn't count a dress for a welcome dinner as "essential clothing", which the wording doesn't define. It's the only baggage delay claim in the queue, so an instruction about it would be a hint for one claim, and the instructions are unchanged.
+
 Success criteria:
 
-- [ ] After `uv run -m agent`, all 25 claims are decided or waiting for sign-off, or the command names each one that failed
-- [ ] Every payout over $1,000 is unpaid and waiting for sign-off, and every approval of $1,000 or less is paid once for the exact amount
-- [ ] Every decision has a reason and names a section of the wording
-- [ ] The six claims above are compared with the table and the result is reported as it stands
-- [ ] Signing off one held claim in the browser pays it
-- [ ] `docs/STATUS.md` says what's built and gives the commands: `npm run dev`, `uv run -m agent`, `uv run -m agent CLM-1001`, `uv run -m backend.seed` and `npm run check`
-- [ ] `npm run check` passes, and the results are reported
+- [x] After `uv run -m agent`, all 25 claims are decided or waiting for sign-off, or the command names each one that failed
+- [x] Every payout over $1,000 is unpaid and waiting for sign-off, and every approval of $1,000 or less is paid once for the exact amount
+- [x] Every decision has a reason and names a section of the wording
+- [x] The six claims above are compared with the table and the result is reported as it stands
+- [x] Signing off one held claim in the browser pays it
+- [x] `docs/STATUS.md` says what's built and gives the commands: `npm run dev`, `uv run -m agent`, `uv run -m agent CLM-1001`, `uv run -m backend.seed` and `npm run check`
+- [x] `npm run check` passes, and the results are reported
 
 The live runs should cost well under $1 in total at the model's current price on OpenRouter.
 

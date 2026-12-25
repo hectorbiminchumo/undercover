@@ -16,7 +16,7 @@ load_dotenv(override=True)
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = "openai/gpt-6-luna"
-# A claim takes about 12 steps. This stops a confused model from running up a bill.
+# A claim takes 7 to 11 steps. This stops a confused model from running up a bill.
 STEP_LIMIT = 40
 
 
