@@ -1,19 +1,27 @@
-import { useEffect, useState } from "react";
+import { Link, Route, Routes, useParams } from "react-router";
+import { ClaimPage } from "./ClaimPage";
+import { Queue } from "./Queue";
+
+function ClaimRoute() {
+  const { claimId = "" } = useParams();
+  return <ClaimPage key={claimId} claimId={claimId} />;
+}
 
 export function App() {
-  const [status, setStatus] = useState("checking");
-
-  useEffect(() => {
-    void fetch("/api/health")
-      .then((response) => (response.ok ? "up" : "down"))
-      .catch(() => "down")
-      .then(setStatus);
-  }, []);
-
   return (
-    <main>
-      <h1>UnderCover</h1>
-      <p>Backend: {status}</p>
-    </main>
+    <>
+      <header className="masthead">
+        <Link to="/" className="wordmark">
+          <img src="/favicon.svg" alt="" width="32" height="32" />
+          UnderCover
+        </Link>
+      </header>
+      <main>
+        <Routes>
+          <Route path="/" element={<Queue />} />
+          <Route path="/claims/:claimId" element={<ClaimRoute />} />
+        </Routes>
+      </main>
+    </>
   );
 }

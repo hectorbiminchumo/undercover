@@ -131,12 +131,12 @@ Replace the hello-world page with the two screens handlers use most, styled to `
 
 Success criteria:
 
-- [ ] vitest covers the queue, the claim page, an unknown claim and the backend being down
-- [ ] A Playwright test opens the queue, sees 25 claims and follows a row to its claim
-- [ ] After `npm run e2e` with `npm run dev` also running, the development queue is unchanged
-- [ ] In the browser through the Playwright MCP server: the queue and CLM-1001 match the brand in light and dark, with no console errors, and are readable at 1440 and 390 pixels wide
-- [ ] Amounts read like $1,250.00, and numbers and ids are in JetBrains Mono
-- [ ] `npm run check` passes
+- [x] vitest covers the queue, the claim page, an unknown claim and the backend being down
+- [x] A Playwright test opens the queue, sees 25 claims and follows a row to its claim
+- [x] After `npm run e2e` with `npm run dev` also running, the development queue is unchanged
+- [x] In the browser through the Playwright MCP server: the queue and CLM-1001 match the brand in light and dark, with no console errors, and are readable at 1440 and 390 pixels wide
+- [x] Amounts read like $1,250.00, and numbers and ids are in JetBrains Mono
+- [x] `npm run check` passes
 
 ## Phase 5: Live steps, sign-off and the instructions
 

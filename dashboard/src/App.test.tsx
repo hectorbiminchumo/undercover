@@ -1,20 +1,133 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 import { App } from "./App";
+import { approval, claim, history, policy, stubBackend } from "./fixtures";
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
 
-it("shows that the backend is up", async () => {
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}")));
-  render(<App />);
-  expect(await screen.findByText("Backend: up")).toBeDefined();
+function open(path: string) {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+const CLAIM = "/api/claims/CLM-1001";
+const page = { [`${CLAIM}/policy`]: policy, [`${CLAIM}/history`]: history };
+
+it("lists the queue and opens a claim", async () => {
+  stubBackend({
+    "/api/claims": [
+      claim,
+      {
+        ...claim,
+        claim_id: "CLM-1002",
+        status: "awaiting_sign_off",
+        decision: approval,
+      },
+    ],
+    [CLAIM]: claim,
+    ...page,
+  });
+  open("/");
+  const [, first, second] = await screen.findAllByRole("row");
+  expect(within(first).getByText("Maya Patel")).toBeDefined();
+  expect(within(first).getByText("Trip delay")).toBeDefined();
+  expect(within(first).getByText("$1,420.00")).toBeDefined();
+  expect(within(first).getByText("Waiting")).toBeDefined();
+  expect(within(second).getByText("Waiting for sign-off")).toBeDefined();
+  expect(within(second).getByText("Approved")).toBeDefined();
+  expect(within(second).getByText("$1,250.00")).toBeDefined();
+  const counts = within(screen.getByLabelText("Claims in each state"));
+  expect(counts.getAllByText("1")).toHaveLength(2);
+
+  fireEvent.click(screen.getByRole("link", { name: "CLM-1001" }));
+  expect(
+    await screen.findByRole("heading", { level: 1, name: claim.summary }),
+  ).toBeDefined();
 });
 
-it("shows that the backend is down", async () => {
-  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-  render(<App />);
-  expect(await screen.findByText("Backend: down")).toBeDefined();
+it("shows a claim in full", async () => {
+  stubBackend({ [CLAIM]: claim, ...page });
+  open("/claims/CLM-1001");
+  expect(await screen.findByText(claim.story)).toBeDefined();
+  expect(screen.getByText("Airport hotel")).toBeDefined();
+  expect(screen.getByText("$1,245.00")).toBeDefined();
+  expect(screen.getByText("Cancellation notice")).toBeDefined();
+  expect(screen.getByText(/waiting for the agent/)).toBeDefined();
+  expect(await screen.findByText("UnderCover Premium")).toBeDefined();
+  expect(screen.getByText("Per electronic item")).toBeDefined();
+  expect(await screen.findByText("$140.00")).toBeDefined();
+});
+
+it("shows the decision, its reasons and the payment", async () => {
+  stubBackend({
+    [CLAIM]: {
+      ...claim,
+      status: "decided",
+      decision: approval,
+      payment: {
+        amount: 1250,
+        paid_at: "2026-06-25T13:00:00Z",
+        signed_off_by: "Dana Whitfield",
+      },
+    },
+    ...page,
+  });
+  open("/claims/CLM-1001");
+  expect(await screen.findByText("$1,250.00")).toBeDefined();
+  expect(
+    screen.getByText("The delay was longer than the waiting period."),
+  ).toBeDefined();
+  expect(screen.getByText("3. Trip Delay")).toBeDefined();
+  expect(screen.getByText(/signed off by Dana Whitfield/)).toBeDefined();
+});
+
+it("shows no payout on a declined claim", async () => {
+  stubBackend({
+    [CLAIM]: {
+      ...claim,
+      status: "decided",
+      decision: { ...approval, decision: "decline", payout: 0 },
+    },
+    [`${CLAIM}/history`]: { ...history, previous_claims: [] },
+  });
+  open("/claims/CLM-1001");
+  expect(await screen.findByText("Declined")).toBeDefined();
+  expect(screen.queryByText("$0.00")).toBeNull();
+  expect(screen.queryByText(/paid/i)).toBeNull();
+  expect(await screen.findByText("No earlier claims")).toBeDefined();
+});
+
+it("says when a claim doesn't exist", async () => {
+  stubBackend({});
+  open("/claims/CLM-9999");
+  expect((await screen.findByRole("alert")).textContent).toBe(
+    "There is no claim CLM-9999.",
+  );
+});
+
+it.each([
+  ["refuses the connection", () => Promise.reject(new Error("offline"))],
+  [
+    "is down behind the proxy",
+    () => Promise.resolve(new Response(null, { status: 500 })),
+  ],
+])("says when the backend %s", async (_, reply) => {
+  vi.stubGlobal("fetch", vi.fn(reply));
+  open("/");
+  expect((await screen.findByRole("alert")).textContent).toContain(
+    "backend isn't responding",
+  );
 });
