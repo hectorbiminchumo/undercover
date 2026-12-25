@@ -1,10 +1,19 @@
 # Status
 
-A hello-world skeleton with every check in place:
+The pilot is being built from `docs/PLAN.md`. Done so far:
 
-- `backend/`: one route, `GET /api/health`
-- `agent/`: the entry point `run(claim_id, thread_id)`, with one tool that calls the health route
-- `dashboard/`: one page that shows whether the backend is up
-- `e2e/`: one test of that page
+- **Phase 1, the records and the queue:** the backend holds UnderCover's records in SQLite and serves the claims, policies, claim histories and handlers
 
-Nothing of UnderCover is built yet. Update this file as you build.
+## Running it
+
+- `npm run dev`: start the backend at http://localhost:8000 and the dashboard at http://localhost:5173
+- `uv run -m backend.seed`: reset the queue. The backend also does this the first time it starts
+- `npm run check`: run every check
+
+## Where things are
+
+- `backend/main.py`: the API
+- `backend/records.py`: reading the records
+- `backend/seed.py`: the tables, and loading them from `data/`
+- `backend/undercover.db`: the database, which isn't in git. `UNDERCOVER_DB` sets another path
+- `agent/` and `dashboard/`: still the hello-world skeleton

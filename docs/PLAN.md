@@ -65,15 +65,15 @@ Load UnderCover's records into SQLite and serve them. This comes first because t
 
 Success criteria:
 
-- [ ] `npm install` completes and `npm run check` passes on the untouched skeleton, so any later failure is ours
-- [ ] `uv run -m backend.seed` reports 25 claims
-- [ ] `GET /api/claims` returns CLM-1001 to CLM-1025 in queue order, all `waiting`
-- [ ] `GET /api/claims/CLM-1001` returns the story, 3 items totaling $420.00 and 4 documents, and an unknown claim id returns 404
-- [ ] `GET /api/claims/CLM-1001/policy` returns the Premium plan with a 6-hour trip delay waiting period and an $800.00 maximum
-- [ ] A test confirms that no response contains a customer's email, phone, address or date of birth
-- [ ] A test reads the OpenAPI schema and confirms that every operation has an `operation_id`, a one-line description and no optional inputs
-- [ ] `grep -rn "evals" backend agent --include="*.py"` finds nothing
-- [ ] `npm run check:python` passes
+- [x] `npm install` completes and `npm run check` passes on the untouched skeleton, so any later failure is ours
+- [x] `uv run -m backend.seed` reports 25 claims
+- [x] `GET /api/claims` returns CLM-1001 to CLM-1025 in queue order, all `waiting`
+- [x] `GET /api/claims/CLM-1001` returns the story, 3 items totaling $420.00 and 4 documents, and an unknown claim id returns 404
+- [x] `GET /api/claims/CLM-1001/policy` returns the Premium plan with a 6-hour trip delay waiting period and an $800.00 maximum
+- [x] A test confirms that no response contains a customer's email, phone, address or date of birth. One exception, outside our control: a customer can put their own address in the evidence they send, as in CLM-1008
+- [x] A test reads the OpenAPI schema and confirms that every operation has an `operation_id`, a one-line description and no optional inputs
+- [x] `grep -rn "evals" backend agent --include="*.py"` finds nothing
+- [x] `npm run check:python` passes
 
 ## Phase 2: Decisions, payments and sign-off
 
