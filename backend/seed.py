@@ -2,9 +2,9 @@
 
 import json
 from contextlib import closing
-from typing import Any
 
 from backend import db
+from backend.db import read
 
 SCHEMA = """
 BEGIN IMMEDIATE;
@@ -51,11 +51,6 @@ CREATE TABLE steps (
     created_at TEXT NOT NULL
 );
 """
-
-
-def read(name: str) -> Any:
-    """Read one of the files in data/."""
-    return json.loads((db.DATA / name).read_text(encoding="utf-8"))
 
 
 def seed() -> int:

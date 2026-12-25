@@ -62,7 +62,7 @@ def test_unknown_claim(path):
 
 
 def test_contact_details_stay_in_the_backend():
-    customers = json.loads((db.DATA / "customers.json").read_text(encoding="utf-8"))
+    customers = db.read("customers.json")
     private = [
         value
         for c in customers

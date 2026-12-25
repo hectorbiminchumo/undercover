@@ -1,15 +1,21 @@
 """The SQLite database."""
 
+import json
 import os
 import sqlite3
 from collections.abc import Iterator
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import Depends
 
 DATA = Path(__file__).parent.parent / "data"
 DB_PATH = Path(os.getenv("UNDERCOVER_DB", Path(__file__).parent / "undercover.db"))
+
+
+def read(name: str) -> Any:
+    """Read one of the files in data/."""
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
 def connect() -> sqlite3.Connection:

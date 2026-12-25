@@ -87,15 +87,15 @@ Add the operations that change a claim, with the rules inside them. They're buil
 
 Success criteria, each covered by a test:
 
-- [ ] Approving $1,000.00 and paying it works, and the claim is decided
-- [ ] Approving $1,000.01 leaves the claim waiting for sign-off, `pay_claim` returns 409 and no payment is recorded
-- [ ] Paying $1,000.00 against an approved $1,200.00 returns 409, so a large payout can't be split
-- [ ] `sign_off` on that claim records the handler, the time and a $1,200.00 payment, and the claim is decided
-- [ ] Signing off twice, paying twice, paying a declined claim, and signing off a claim that isn't waiting for it each return 409
-- [ ] Starting a claim that isn't waiting returns 409
-- [ ] An approval of $0, a decline with a payout and an unknown decision each return 422
-- [ ] Releasing an in-progress claim makes it waiting again with no decision, and a decided claim can't be released
-- [ ] `npm run check:python` passes
+- [x] Approving $1,000.00 and paying it works, and the claim is decided
+- [x] Approving $1,000.01 leaves the claim waiting for sign-off, `pay_claim` returns 409 and no payment is recorded
+- [x] Paying $1,000.00 against an approved $1,200.00 returns 409, so a large payout can't be split
+- [x] `sign_off` on that claim records the handler, the time and a $1,200.00 payment, and the claim is decided
+- [x] Signing off twice, paying twice, paying a declined claim, and signing off a claim that isn't waiting for it each return 409
+- [x] Starting a claim that isn't waiting returns 409
+- [x] An approval of $0, a decline with a payout and an unknown decision each return 422
+- [x] Releasing an in-progress claim makes it waiting again with no decision, and a decided claim can't be released
+- [x] `npm run check:python` passes
 
 ## Phase 3: The agent
 

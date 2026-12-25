@@ -1,11 +1,18 @@
 """What the API takes and returns."""
 
 from datetime import date, datetime
-from typing import Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel
+from pydantic import AfterValidator, BaseModel, Field, model_validator
 
 Status = Literal["waiting", "in_progress", "awaiting_sign_off", "decided"]
+Outcome = Literal["approve", "decline", "refer"]
+Money = Annotated[
+    float,
+    Field(ge=0, allow_inf_nan=False),
+    AfterValidator(lambda amount: round(amount, 2)),
+]
+Text = Annotated[str, Field(min_length=1)]
 
 
 class Item(BaseModel):
@@ -21,7 +28,7 @@ class Document(BaseModel):
 
 
 class Decision(BaseModel):
-    decision: Literal["approve", "decline", "refer"]
+    decision: Outcome
     payout: float
     section: str
     reason: str
@@ -114,3 +121,39 @@ class Handler(BaseModel):
     name: str
     role: str
     can_approve_over_limit: bool
+
+
+class Step(BaseModel):
+    title: str
+    detail: str
+    created_at: datetime
+
+
+class NewStep(BaseModel):
+    title: Text
+    detail: str
+
+
+class NewDecision(BaseModel):
+    decision: Outcome
+    payout: Money
+    section: Text
+    reason: Text
+
+    @model_validator(mode="after")
+    def payout_matches_decision(self) -> Self:
+        """Only an approval pays, and it always pays something."""
+        if (self.decision == "approve") != (self.payout > 0):
+            raise ValueError(
+                "An approval needs a payout above 0. "
+                "A decline or a referral has a payout of 0."
+            )
+        return self
+
+
+class NewPayment(BaseModel):
+    amount: Money
+
+
+class SignOff(BaseModel):
+    handler_id: str
