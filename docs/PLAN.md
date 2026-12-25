@@ -110,14 +110,14 @@ Build the UnderCover Agent on `create_agent`, keeping the skeleton's entry point
 
 Success criteria:
 
-- [ ] With a stub model, a test runs a claim from start to paid, and the steps are recorded in order
-- [ ] With a stub model that approves $1,200.00 and then tries to pay, the payment is refused, the refusal shows in the steps, and the claim waits for sign-off
-- [ ] With a stub model that stops without deciding, and with one that raises an error, the claim returns to waiting
-- [ ] A test confirms that no tool has a claim id among its arguments
-- [ ] A test confirms that the instructions include the full policy wording
-- [ ] Working the queue with a stub model takes the claims in order and skips any that aren't waiting
-- [ ] Live, with the backend running: `uv run -m agent CLM-1001` decides the claim, and `GET /api/claims/CLM-1001/steps` shows what it did
-- [ ] `npm run check:python` passes
+- [x] With a stub model, a test runs a claim from start to paid, and the steps are recorded in order
+- [x] With a stub model that approves $1,200.00 and then tries to pay, the payment is refused, the refusal shows in the steps, and the claim waits for sign-off
+- [x] With a stub model that stops without deciding, and with one that raises an error, the claim returns to waiting
+- [x] A test confirms that no tool has a claim id among its arguments
+- [x] A test confirms that the instructions include the full policy wording
+- [x] Working the queue with a stub model takes the claims in order and skips any that aren't waiting
+- [x] Live, with the backend running: `uv run -m agent CLM-1001` decides the claim, and `GET /api/claims/CLM-1001/steps` shows what it did
+- [x] `npm run check:python` passes
 
 ## Phase 4: The dashboard's queue and claim pages
 

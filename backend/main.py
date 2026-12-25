@@ -12,6 +12,7 @@ from backend.models import (
     ClaimHistory,
     ClaimSummary,
     Handler,
+    Instructions,
     NewDecision,
     NewPayment,
     NewStep,
@@ -71,6 +72,12 @@ def get_claim_history(claim_id: str, database: Database) -> ClaimHistory:
 def list_handlers(database: Database) -> list[Handler]:
     """List the claims handlers."""
     return records.list_handlers(database)
+
+
+@app.get("/api/instructions", operation_id="get_instructions")
+def get_instructions() -> Instructions:
+    """Get the agent's instructions, with the policy wording it decides by."""
+    return Instructions(text=records.get_instructions())
 
 
 @app.post("/api/claims/{claim_id}/start", operation_id="start_claim")

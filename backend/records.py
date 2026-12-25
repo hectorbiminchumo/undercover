@@ -2,9 +2,11 @@
 
 import json
 import sqlite3
+from pathlib import Path
 
 from fastapi import HTTPException
 
+from backend.db import DATA
 from backend.models import (
     AddOn,
     Claim,
@@ -16,6 +18,7 @@ from backend.models import (
     Policy,
 )
 
+INSTRUCTIONS = Path(__file__).parent / "instructions.md"
 CLAIMS = """
 SELECT claims.record, claims.status, customers.record ->> 'name' AS customer_name,
     decision, payout, section, reason, decided_at, amount, paid_at, signed_off_by
@@ -96,3 +99,11 @@ def list_handlers(connection: sqlite3.Connection) -> list[Handler]:
     """Return the claims handlers."""
     rows = connection.execute("SELECT record FROM handlers ORDER BY handler_id")
     return [Handler(**json.loads(row["record"])) for row in rows]
+
+
+def get_instructions() -> str:
+    """Return the agent's instructions, followed by the policy wording in full."""
+    wording = DATA / "policy_wording.md"
+    return "\n".join(
+        path.read_text(encoding="utf-8") for path in (INSTRUCTIONS, wording)
+    )

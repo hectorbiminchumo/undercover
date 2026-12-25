@@ -123,6 +123,10 @@ class Handler(BaseModel):
     can_approve_over_limit: bool
 
 
+class Instructions(BaseModel):
+    text: str
+
+
 class Step(BaseModel):
     title: str
     detail: str

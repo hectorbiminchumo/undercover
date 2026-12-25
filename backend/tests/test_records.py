@@ -56,6 +56,13 @@ def test_handlers():
     ]
 
 
+def test_instructions_include_the_policy_wording():
+    text = client.get("/api/instructions").json()["text"]
+    assert text.startswith("# Instructions for the UnderCover Agent")
+    wording = (db.DATA / "policy_wording.md").read_text(encoding="utf-8")
+    assert text.endswith(wording)
+
+
 @pytest.mark.parametrize("path", ["", "/policy", "/history"])
 def test_unknown_claim(path):
     assert client.get(f"/api/claims/CLM-9999{path}").status_code == 404
